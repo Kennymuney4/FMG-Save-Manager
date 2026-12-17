@@ -1,0 +1,27 @@
+name: Build FMG iPhone IPA
+
+on:
+  workflow_dispatch:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract source
+        run: unzip -q FMG_iPhone_Cloud_Source.zip -d project
+
+      - name: Build iPhone IPA
+        run: bash project/Build-Device-IPA.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FMG-Unsigned-IPA
+          path: project/output/
+          if-no-files-found: error
