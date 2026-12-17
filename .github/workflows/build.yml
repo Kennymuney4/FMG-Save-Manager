@@ -18,7 +18,9 @@ jobs:
         run: unzip -q FMG_iPhone_Cloud_Source.zip -d project
 
       - name: Build iPhone IPA
-        run: bash project/Build-Device-IPA.sh
+        run: |
+          sed -i '' 's@xcrun lipo -verify_arch arm64 "$exe"@xcrun lipo -archs "$exe" | grep -w arm64@' project/Build-Device-IPA.sh
+          bash project/Build-Device-IPA.sh
 
       - uses: actions/upload-artifact@v4
         with:
